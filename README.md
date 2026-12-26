@@ -14,12 +14,12 @@ A common format, proposed to the community, so that 3D maps made by different pe
 ## Try it
 ~~~
 npm install
-node outils/demarrer.mjs 34301 my-map     # INSEE code of your town (France)
-node outils/direct.mjs 34301              # live feeds found near you
-node outils/verifier.mjs my-map           # your tier
+node tools/start.mjs 34301 my-map     # INSEE code of your town (France)
+node tools/live.mjs 34301              # live feeds found near you
+node tools/validate.mjs my-map           # your tier
 ~~~
 
-Full text: [docs/STANDARD.md](docs/STANDARD.md). An example: [format/exemple](format/exemple). Tool messages are currently in French.
+Full text: [docs/STANDARD.md](docs/STANDARD.md). An example: [format/example](format/example).
 
 ## The method
 

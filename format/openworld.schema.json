@@ -5,11 +5,11 @@
   "required": [
     "format",
     "version",
-    "commune",
-    "carte",
+    "town",
+    "map",
     "licences",
-    "donnees",
-    "autorisation_affichage"
+    "data",
+    "display_permission"
   ],
   "properties": {
     "format": {
@@ -18,36 +18,36 @@
     "version": {
       "const": 2
     },
-    "commune": {
+    "town": {
       "type": "object",
       "required": [
-        "nom",
-        "code_insee"
+        "name",
+        "insee_code"
       ],
       "properties": {
-        "nom": {
+        "name": {
           "type": "string",
           "minLength": 1
         },
-        "code_insee": {
+        "insee_code": {
           "type": "string",
           "pattern": "^([0-9]{5}|2[AB][0-9]{3})$"
         }
       }
     },
-    "carte": {
+    "map": {
       "type": "object",
       "required": [
-        "titre",
-        "auteur",
+        "title",
+        "author",
         "style"
       ],
       "properties": {
-        "titre": {
+        "title": {
           "type": "string",
           "minLength": 1
         },
-        "auteur": {
+        "author": {
           "type": "string",
           "minLength": 1
         },
@@ -59,27 +59,27 @@
           "type": "string",
           "pattern": "^https://[^ ]+$"
         },
-        "apercu": {
+        "preview": {
           "type": "string",
           "minLength": 1
         },
         "style": {
           "enum": [
-            "realiste",
+            "realistic",
             "low-poly",
-            "autre"
+            "other"
           ]
         }
       }
     },
-    "moteur": {
+    "engine": {
       "type": "object",
       "required": [
-        "nom",
+        "name",
         "api"
       ],
       "properties": {
-        "nom": {
+        "name": {
           "type": "string",
           "minLength": 1
         },
@@ -91,7 +91,7 @@
             "vulkan",
             "directx",
             "metal",
-            "autre"
+            "other"
           ]
         }
       }
@@ -99,28 +99,28 @@
     "licences": {
       "type": "object",
       "required": [
-        "modeles"
+        "models"
       ],
       "properties": {
         "code": {
           "type": "string",
           "minLength": 1
         },
-        "modeles": {
+        "models": {
           "type": "string",
           "minLength": 1
         }
       }
     },
-    "repere": {
+    "frame": {
       "type": "object",
       "required": [
-        "origine",
-        "emprise",
-        "reference_verticale"
+        "origin",
+        "bounds",
+        "vertical_datum"
       ],
       "properties": {
-        "origine": {
+        "origin": {
           "type": "object",
           "required": [
             "lat",
@@ -143,74 +143,74 @@
             }
           }
         },
-        "emprise": {
+        "bounds": {
           "type": "object",
           "required": [
-            "ouest",
-            "est",
-            "sud",
-            "nord"
+            "west",
+            "east",
+            "south",
+            "north"
           ],
           "properties": {
-            "ouest": {
+            "west": {
               "type": "number",
               "maximum": 0
             },
-            "est": {
+            "east": {
               "type": "number",
               "minimum": 0
             },
-            "sud": {
+            "south": {
               "type": "number",
               "maximum": 0
             },
-            "nord": {
+            "north": {
               "type": "number",
               "minimum": 0
             }
           }
         },
-        "reference_verticale": {
+        "vertical_datum": {
           "enum": [
             "NGF-IGN69",
             "NGF-IGN78",
-            "autre"
+            "other"
           ]
         }
       }
     },
-    "modeles": {
+    "models": {
       "type": "object",
       "required": [
-        "leger"
+        "light"
       ],
       "properties": {
-        "leger": {
+        "light": {
           "type": "string",
           "minLength": 1
         },
-        "detaille": {
+        "detailed": {
           "type": "string",
           "minLength": 1
         },
-        "tuiles": {
+        "tiles": {
           "type": "string",
           "minLength": 1
         }
       }
     },
-    "donnees": {
+    "data": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "required": [
-          "nom",
+          "name",
           "licence",
           "nature"
         ],
         "properties": {
-          "nom": {
+          "name": {
             "type": "string",
             "minLength": 1
           },
@@ -222,45 +222,45 @@
             "type": "string",
             "pattern": "^https://[^ ]+$"
           },
-          "millesime": {
+          "vintage": {
             "type": "string",
             "minLength": 1
           },
           "nature": {
             "enum": [
-              "mesure",
-              "observation",
-              "estimation",
-              "invention"
+              "measured",
+              "observed",
+              "estimated",
+              "invented"
             ]
           }
         }
       }
     },
-    "direct": {
+    "live": {
       "type": "array",
       "items": {
         "type": "object",
         "required": [
           "type",
-          "nom",
+          "name",
           "url",
           "format",
           "licence",
-          "acces"
+          "access"
         ],
         "properties": {
           "type": {
             "enum": [
-              "transport",
-              "velos",
-              "meteo",
-              "eau",
+              "transit",
+              "bikes",
+              "weather",
+              "water",
               "air",
-              "autre"
+              "other"
             ]
           },
-          "nom": {
+          "name": {
             "type": "string",
             "minLength": 1
           },
@@ -274,22 +274,22 @@
               "gbfs",
               "json",
               "geojson",
-              "autre"
+              "other"
             ]
           },
           "licence": {
             "type": "string",
             "minLength": 1
           },
-          "fraicheur_max_s": {
+          "max_age_s": {
             "type": "number",
             "minimum": 1
           },
-          "acces": {
+          "access": {
             "enum": [
               "direct",
-              "relais",
-              "cle"
+              "relay",
+              "key"
             ]
           }
         }
@@ -298,17 +298,17 @@
     "totem": {
       "type": "object",
       "properties": {
-        "nom": {
+        "name": {
           "type": "string",
           "minLength": 1
         },
-        "lien": {
+        "link": {
           "type": "string",
           "pattern": "^https://[^ ]+$"
         }
       }
     },
-    "autorisation_affichage": {
+    "display_permission": {
       "const": true
     }
   }

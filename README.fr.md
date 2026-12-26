@@ -14,12 +14,12 @@ Un format commun, proposé à la communauté, pour que des cartes 3D faites par 
 ## Essayer
 ~~~
 npm install
-node outils/demarrer.mjs 34301 ma-carte     # code INSEE de ta commune
-node outils/direct.mjs 34301                # les flux en direct trouvés chez toi
-node outils/verifier.mjs ma-carte           # ton palier
+node tools/start.mjs 34301 my-map     # code INSEE de ta commune
+node tools/live.mjs 34301                # les flux en direct trouvés chez toi
+node tools/validate.mjs my-map           # ton palier
 ~~~
 
-Le texte complet : [docs/STANDARD.fr.md](docs/STANDARD.fr.md). Un exemple : [format/exemple](format/exemple).
+Le texte complet : [docs/STANDARD.fr.md](docs/STANDARD.fr.md). Un exemple : [format/example](format/example).
 
 Outils sous licence MIT, texte du standard sous CC BY 4.0. Les données gardent leur propre licence.
 

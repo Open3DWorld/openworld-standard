@@ -1,0 +1,94 @@
+{
+  "format": "openworld",
+  "version": 2,
+  "town": {
+    "name": "Montpellier",
+    "insee_code": "34172"
+  },
+  "map": {
+    "title": "Example: central Montpellier",
+    "author": "OpenWorldFrance",
+    "code": "https://github.com/Open3DWorld/openworldfrance",
+    "style": "low-poly"
+  },
+  "licences": {
+    "code": "MIT",
+    "models": "Licence Ouverte 2.0"
+  },
+  "frame": {
+    "origin": {
+      "lat": 43.5985,
+      "lon": 3.8968,
+      "altitude_m": 5
+    },
+    "bounds": {
+      "west": -350,
+      "east": 350,
+      "south": -350,
+      "north": 350
+    },
+    "vertical_datum": "NGF-IGN69"
+  },
+  "models": {
+    "light": "openworld/map.glb"
+  },
+  "data": [
+    {
+      "name": "IGN RGE ALTI (terrain)",
+      "licence": "Licence Ouverte 2.0",
+      "nature": "measured"
+    },
+    {
+      "name": "IGN BD TOPO (building footprints and heights)",
+      "licence": "Licence Ouverte 2.0",
+      "nature": "measured"
+    },
+    {
+      "name": "Flat roofs and missing heights",
+      "licence": "Licence Ouverte 2.0",
+      "nature": "estimated"
+    }
+  ],
+  "live": [
+    {
+      "type": "weather",
+      "name": "Weather (Open-Meteo)",
+      "format": "json",
+      "licence": "CC BY 4.0, free for non-commercial use",
+      "max_age_s": 3600,
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=43.6100&longitude=3.8742&current=temperature_2m,precipitation,cloud_cover,wind_speed_10m",
+      "access": "direct"
+    },
+    {
+      "type": "water",
+      "name": "Water level: La Mosson à Juvignac",
+      "format": "json",
+      "licence": "Licence Ouverte 2.0",
+      "url": "https://hubeau.eaufrance.fr/api/v2/hydrometrie/observations_tr?code_entite=Y311000301&grandeur_hydro=H&size=1",
+      "access": "direct"
+    },
+    {
+      "type": "transit",
+      "name": "Réseau urbain TaM",
+      "format": "gtfs-rt",
+      "licence": "odc-odbl",
+      "max_age_s": 120,
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/19b807c6-d4fb-4720-90b5-74c1ccc13661",
+      "access": "relay"
+    },
+    {
+      "type": "bikes",
+      "name": "VLS Vélomagg Montpellier Méditerranée Métropole",
+      "format": "gbfs",
+      "licence": "odc-odbl",
+      "max_age_s": 600,
+      "url": "https://www.data.gouv.fr/api/1/datasets/r/732c582d-8815-4892-98fd-4446b7ba13d5",
+      "access": "direct"
+    }
+  ],
+  "display_permission": true,
+  "engine": {
+    "name": "glTF, any engine",
+    "api": "other"
+  }
+}
