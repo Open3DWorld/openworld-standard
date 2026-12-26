@@ -1,76 +1,80 @@
-# Standard OpenWorld, version 2 (proposition)
+🇬🇧 English · [🇫🇷 Français](STANDARD.fr.md)
 
-## En une phrase
-Une carte se décrit dans un fichier `openworld.json` : où elle est, d'où viennent ses données, et comment la voir.
+# OpenWorld Standard, version 2 (proposal)
 
-## Trois paliers
-| Palier | Tu fournis | Tu obtiens |
+## In one sentence
+A map is described in an `openworld.json` file: where it is, where its data comes from, and how to view it.
+
+## Three tiers
+| Tier | You provide | You get |
 |---|---|---|
-| 1 · Référencée | la fiche et un lien (démo ou code) | ta place sur la carte |
-| 2 · Visible | en plus, un modèle `.glb` et son repère | ton modèle peut être affiché |
-| 3 · Raccordable | en plus, un terrain qui colle à l'altitude de l'IGN aux bords | il peut jouxter les cartes voisines |
+| 1 · Listed | the file and a link (demo or code) | your place on the map |
+| 2 · Visible | plus a `.glb` model and its frame of reference | your model can be displayed |
+| 3 · Connectable | plus a terrain matching IGN elevation along its edges | it can sit next to neighbouring maps |
 
-Mention **En direct** : au moins un flux ouvert répond avec des données récentes.
-Le totem est facultatif.
+**Live** label: at least one open feed answers with recent data.
+The totem is optional.
 
-## Tous les moteurs
-- **Carte intégrée** : un modèle glTF 2.0, créé avec l'outil de ton choix.
-- **Carte chez toi** : elle reste sur ton site, avec WebGL, WebGPU ou autre.
-- Une application à installer (Vulkan, Unreal…) se référence avec un lien.
+## Any engine
+- **Embedded map**: a glTF 2.0 model, made with the tool of your choice.
+- **Self-hosted map**: it stays on your site, using WebGL, WebGPU or anything else.
+- An installable application (Vulkan, Unreal…) is listed with a link.
 
-Le fichier glTF transporte formes et matériaux courants, pas tes shaders maison.
+A glTF file carries shapes and common materials, not your custom shaders.
 
-## Le repère
-- 1 unité = 1 mètre. X vers l'est, Y vers le haut, Z vers le sud.
-- `origine` : latitude, longitude (WGS 84) et altitude du point (0, 0, 0).
-- `reference_verticale` : `NGF-IGN69` en métropole continentale, `NGF-IGN78` en Corse.
-- Le maillage du terrain se nomme `sol` ou `terrain`.
+## Frame of reference
+- 1 unit = 1 metre. X points east, Y up, Z south.
+- `origine`: latitude, longitude (WGS 84) and altitude of point (0, 0, 0).
+- `reference_verticale`: `NGF-IGN69` in mainland France, `NGF-IGN78` in Corsica.
+- The terrain mesh is named `sol` or `terrain`.
 
-## Les modèles
-| Champ | Usage | Règles |
+Version 2 relies on French public services for tier 3.
+
+## Models
+| Field | Use | Rules |
 |---|---|---|
-| `leger` | web et mobile | 15 Mo, 500 000 triangles, tout intégré, sans compression |
-| `detaille` | facultatif | libre (Meshopt, KTX2, instances) |
-| `tuiles` | grandes villes, facultatif | [3D Tiles](https://github.com/CesiumGS/3d-tiles) (`tileset.json`) |
+| `leger` (light) | web and mobile | 15 MB, 500,000 triangles, self-contained, no compression |
+| `detaille` (detailed) | optional | free (Meshopt, KTX2, instancing) |
+| `tuiles` (tiles) | large cities, optional | [3D Tiles](https://github.com/CesiumGS/3d-tiles) (`tileset.json`) |
 
-## Les données : dire ce qui est vrai
-Chaque source a un nom, une licence et une **nature** :
+## Data: say what is true
+Each source has a name, a licence and a **nature**:
 
-| Nature | Sens | Exemple |
+| Value in the file | Meaning | Example |
 |---|---|---|
-| `mesure` | relevé sur le terrain | altitude LiDAR |
-| `observation` | vu et reproduit | façade d'après une photo |
-| `estimation` | calculé ou supposé | forme d'un toit |
-| `invention` | ajouté pour l'ambiance | passants |
+| `mesure` | measured in the field | LiDAR elevation |
+| `observation` | seen and reproduced | façade based on a photo |
+| `estimation` | computed or assumed | roof shape |
+| `invention` | added for atmosphere | passers-by |
 
-Pas de données dont la licence interdit la redistribution (par exemple des maillages extraits de Google Maps).
+No data whose licence forbids redistribution (for example meshes extracted from Google Maps).
 
-## Le direct
-| Donnée | Format | Où la trouver |
+## Live data
+| Data | Format | Where to find it |
 |---|---|---|
-| Bus et trams | GTFS-RT | [transport.data.gouv.fr](https://transport.data.gouv.fr) |
-| Vélos en libre-service | GBFS | idem |
-| Rivières | JSON | [Hub'Eau](https://hubeau.eaufrance.fr) |
-| Météo | JSON | [Open-Meteo](https://open-meteo.com) (usage non commercial gratuit) |
+| Buses and trams | GTFS-RT | [transport.data.gouv.fr](https://transport.data.gouv.fr) |
+| Shared bikes | GBFS | same |
+| Rivers | JSON | [Hub'Eau](https://hubeau.eaufrance.fr) |
+| Weather | JSON | [Open-Meteo](https://open-meteo.com) (free for non-commercial use) |
 
-La couverture varie d'une commune à l'autre. `outils/direct.mjs` dit ce qui existe ; vérifie la licence de chaque flux.
+Coverage varies from town to town. `outils/direct.mjs` tells you what exists; check the licence of each feed.
 
-Règles :
-1. Afficher la source et l'heure de la donnée.
-2. Une donnée périmée disparaît ou se signale : jamais de faux « direct ».
-3. Une position calculée entre deux relevés est une estimation.
-4. Ne jamais suivre des personnes identifiables.
-5. Ne jamais publier de clé d'accès.
-6. Ménager les serveurs publics : mettre en cache.
+Rules:
+1. Show the source and the time of the data.
+2. Stale data disappears or is flagged: never a fake "live".
+3. A position computed between two readings is an estimate.
+4. Never track identifiable people.
+5. Never publish an access key.
+6. Be gentle with public servers: cache.
 
-Certains flux ne se lisent pas depuis un navigateur : déclarer `"acces": "relais"`. Exemple de relais à liste fermée : [relais/worker.js](../relais/worker.js).
+Some feeds cannot be read from a browser: declare `"acces": "relais"`. Example of a closed-list relay: [relais/worker.js](../relais/worker.js).
 
-## Ce que le vérificateur contrôle, et ce qu'il ne contrôle pas
-Il contrôle la fiche, le modèle léger, l'altitude aux bords et la réponse des flux.
-Il ne juge ni la ressemblance, ni l'exactitude des sources, ni les droits. Le palier 3 ne compare que les altitudes : en terrain plat, un décalage horizontal peut passer. La continuité des routes et des bâtiments entre voisines n'est pas vérifiée. Une relecture humaine reste nécessaire.
+## What the validator checks, and what it does not
+It checks the file, the light model, the elevation along the edges and the feeds' responses.
+It judges neither likeness, nor the accuracy of sources, nor rights. Tier 3 only compares elevations: on flat ground, a horizontal offset can go unnoticed. Road and building continuity between neighbours is not checked. Human review is still needed.
 
-## Passer de la version 1
-`origine` et `emprise` vont dans `repere` ; `modele` devient `modeles.leger` ; `sources` devient `donnees` avec une `nature`.
+## Moving from version 1
+`origine` and `emprise` go into `repere`; `modele` becomes `modeles.leger`; `sources` becomes `donnees` with a `nature`.
 
-## Faire évoluer le standard
-Proposer un changement par une « issue » avec un cas réel. Toute rupture de compatibilité change le numéro de version.
+## Evolving the standard
+Propose a change through an issue with a real case. Any breaking change bumps the version number.

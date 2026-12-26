@@ -1,24 +1,29 @@
-# OpenWorld : des données ouvertes pour recréer le monde réel
+🇬🇧 English · [🇫🇷 Français](README.fr.md)
 
-Un format commun, proposé à la communauté, pour que des cartes 3D faites par des personnes différentes, avec des moteurs différents, puissent vivre sur une même carte.
+# OpenWorld: open data to recreate the real world
 
-**Trois idées :**
-- **Réel** : le terrain et les bâtiments viennent de données publiques, pas de l'imagination.
-- **En direct** : trams, vélos, rivières, météo peuvent animer la carte avec ce qui se passe maintenant.
-- **Ouvert** : chaque source est citée avec sa licence. Ton moteur, tes choix.
+A common format, proposed to the community, so that 3D maps made by different people, with different engines, can live on one single map.
 
-## Essayer
+![A 3D city built from open data](docs/img/arbre-blanc.jpg)
+
+**Three ideas:**
+- **Real**: terrain and buildings come from public data, not imagination.
+- **Live**: trams, bikes, rivers and weather can animate the map with what is happening now.
+- **Open**: every source is credited with its licence. Your engine, your choices.
+
+## Try it
 ~~~
 npm install
-node outils/demarrer.mjs 34301 ma-carte     # code INSEE de ta commune
-node outils/direct.mjs 34301                # les flux en direct trouvés chez toi
-node outils/verifier.mjs ma-carte           # ton palier
+node outils/demarrer.mjs 34301 my-map     # INSEE code of your town (France)
+node outils/direct.mjs 34301              # live feeds found near you
+node outils/verifier.mjs my-map           # your tier
 ~~~
 
-Le texte complet : [docs/STANDARD.md](docs/STANDARD.md). Un exemple : [format/exemple](format/exemple).
+Full text: [docs/STANDARD.md](docs/STANDARD.md). An example: [format/exemple](format/exemple). Tool messages are currently in French.
 
-Outils sous licence MIT, texte du standard sous CC BY 4.0. Les données gardent leur propre licence.
+## The method
 
-## La méthode
+To build your map step by step: [The OpenWorldFrance Method](https://github.com/Open3DWorld/methode).
 
-Pour construire votre carte pas à pas : [La Méthode OpenWorldFrance](https://github.com/Open3DWorld/methode).
+---
+Tools under MIT, standard text under CC BY 4.0. Data keeps its own licence. Screenshot: Montpellier in Pocket 3D, © Enzo Valvasori, not covered by the MIT licence; © IGN, © OpenStreetMap contributors.
