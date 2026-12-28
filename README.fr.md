@@ -2,6 +2,8 @@
 
 # OpenWorld : des données ouvertes pour recréer le monde réel
 
+**Documentation : <https://doc.openworldfrance.fr>**
+
 Un format commun, proposé à la communauté, pour que des cartes 3D faites par des personnes différentes, avec des moteurs différents, puissent vivre sur une même carte.
 
 ![Une ville 3D construite avec des données ouvertes](docs/img/arbre-blanc.jpg)

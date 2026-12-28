@@ -2,6 +2,8 @@
 
 # OpenWorld: open data to recreate the real world
 
+**Documentation: <https://doc.openworldfrance.fr>** (French)
+
 A common format, proposed to the community, so that 3D maps made by different people, with different engines, can live on one single map.
 
 ![A 3D city built from open data](docs/img/arbre-blanc.jpg)
