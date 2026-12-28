@@ -27,4 +27,4 @@ Outils sous licence MIT, texte du standard sous CC BY 4.0. Les données gardent 
 
 Pour construire votre carte pas à pas : [La Méthode OpenWorldFrance](https://github.com/Open3DWorld/methode).
 
-Capture : Montpellier en Pocket 3D, © Enzo Valvasori, non couverte par la licence MIT ; © IGN, © les contributeurs OpenStreetMap.
+Capture : Montpellier en Pocket 3D, © OpenWorldFrance, non couverte par la licence MIT ; © IGN, © les contributeurs OpenStreetMap.

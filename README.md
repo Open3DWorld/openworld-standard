@@ -26,4 +26,4 @@ Full text: [docs/STANDARD.md](docs/STANDARD.md). An example: [format/example](fo
 To build your map step by step: [The OpenWorldFrance Method](https://github.com/Open3DWorld/methode).
 
 ---
-Tools under MIT, standard text under CC BY 4.0. Data keeps its own licence. Screenshot: Montpellier in Pocket 3D, © Enzo Valvasori, not covered by the MIT licence; © IGN, © OpenStreetMap contributors.
+Tools under MIT, standard text under CC BY 4.0. Data keeps its own licence. Screenshot: Montpellier in Pocket 3D, © OpenWorldFrance, not covered by the MIT licence; © IGN, © OpenStreetMap contributors.
